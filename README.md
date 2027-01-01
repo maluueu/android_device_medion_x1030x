@@ -2,7 +2,8 @@
 
 LineageOS 15.1 / Android 8.1 bring-up for the MEDION MD 60347. The source-built
 kernel and Lenovo K4 Note Oreo graphics stack now display the LineageOS boot
-animation with Mali-T720 hardware rendering. Full Android setup is not yet proven.
+animation with Mali-T720 hardware rendering. The RAM-only build now reaches the
+Setup Wizard welcome screen (`sys.boot_completed=1`), verified by screencap.
 
 The three repo-managed inputs are:
 
@@ -53,7 +54,7 @@ decompilation addresses, validation and image hashes.
 The successful test used RAM-backed system/data, permissive SELinux and
 `fastboot boot`. The X1030X-dev repository retains the incremental ccache build
 and RAM packaging procedures. This is a visible-display checkpoint; persistent
-installation, full setup, secure/video/rotated layers, sustained tear-free output,
+installation, completion of the setup flow, secure/video/rotated layers, sustained tear-free output,
 and other hardware still need validation. Debug builds include the authorized
 public ADB key; no private key is shipped.
 
@@ -68,3 +69,8 @@ The dev repository's RAM packager mounts a sparse ext4 file on loop1 as `/data`
 and uses a loop-only fstab. It keeps the recovery multicall shell under another
 name so fs_mgr uses the normal fstab, not `/etc/recovery.fstab`. Persistent
 userdata and calibration partitions are never mounted by this bootstrap.
+
+The 2027-01-01 setup checkpoint has audioserver, Keystore, Keymaster and vold
+running, with WelcomeActivity focused and a 1200x1920 setup buffer composed by
+Lenovo HWC. The dev repo documents exact images and a screenshot in
+`docs/setup-bringup.md`. Touch and remaining hardware still require testing.
