@@ -28,8 +28,16 @@ PRODUCT_AAPT_CONFIG := normal large xlarge hdpi
 PRODUCT_AAPT_PREF_CONFIG := hdpi
 PRODUCT_CHARACTERISTICS := tablet
 
+PRODUCT_PROPERTY_OVERRIDES += ro.sf.lcd_density=240
+
+ifeq ($(X1030X_GRAPHICS_STACK),lenovo-k5fpr-o81)
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.sf.lcd_density=240 \
+    ro.hardware.gralloc=mt6753 \
+    ro.hardware.hwcomposer=mt6753 \
+    ro.hardware.egl=mt6753
+else
+PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.gralloc=mt6753 \
     ro.hardware.hwcomposer=mt6735 \
     ro.hardware.egl=mt6753
+endif
