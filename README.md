@@ -24,8 +24,9 @@ stock-derived X10302 DTS and B101UAN07 panel support.
 `ro.hardware.{gralloc,hwcomposer,egl}` properties to `mt6753`. Both ARM and ARM64
 Mali, gralloc, HWC and their vendor dependencies come from Lenovo K4 Note
 `mohancm/android_vendor_lenovo_k5fpr` revision
-`e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`. All 40 files have standard SHA-1 pins in device-side `proprietary-files.txt`
-and SHA-256 provenance in the vendor repo;
+`e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`. All 40 files have standard
+SHA-1 pins in device-side `proprietary-files.txt`; source revision provenance
+is recorded in the vendor repo.
 none of the archived MEDION GPU userspace files is selected. Verify them with
 `python3 vendor/medion/x1030x/verify-blobs.py` from the Android checkout.
 
@@ -90,10 +91,12 @@ are tracked in `docs/setup-bringup.md` in the X1030X-dev repository.
 ## Stock vendor baseline and current hardware gaps
 
 The full Android 7.0 `/vendor` tree from `X1030X_20170427_V2.5` is listed in
-`proprietary-files-stock.txt` and archived under
-`vendor/medion/x1030x/proprietary/stock/vendor`. It contains 658 SHA-1-pinned
-files. The archive is not in the generated build makefile, so the working
-Lenovo Android 8.1 GPU stack remains selected. It includes the stock Wi-Fi
+the single `proprietary-files.txt` and imported under
+`vendor/medion/x1030x/proprietary/vendor`. The manifest includes 658 stock
+paths; the selected Lenovo GPU files replace matching paths with their own
+hash pins. The Lineage extractor preserves already imported files that match
+their pins, so extracting stock blobs does not overwrite the Lenovo graphics
+stack. The baseline includes the stock Wi-Fi
 firmware/WMT loader and MediaTek RIL/CCCI programs and libraries; those stock
 pieces still need to be selected and wired into Android services.
 
@@ -111,3 +114,14 @@ MTK combo/WLAN enabled. The radio kernel exposes CCCI and `ccmni` nodes and
 backlight class is absent from sysfs; the power button clears the image while
 leaving the backlight on. These point to separate init/vendor/HAL gaps and are
 not fixed by the GPU stack.
+
+## Charging
+
+The stock DTB identifies a BQ24296 charger at I2C address `0x6b`. Its stock
+configuration sets USB and charging-host current to 600 mA and AC input/charge
+current to 2.05 A. The stock ProjectConfig disables Pump Express. The source
+kernel already enables `MTK_BQ24296_SUPPORT`; this bring-up enables
+`MTK_KERNEL_POWER_OFF_CHARGING` and selects the stock Android 7 fuel-gauge and
+KPOC services plus their pinned dependencies. Charging with a laptop USB port
+may be much slower than with an AC adapter, and this new image still needs an
+external-power boot test.

@@ -12,6 +12,7 @@ $(call inherit-product, vendor/medion/x1030x/x1030x-vendor.mk)
 
 PRODUCT_PACKAGES += \
     LatinIME \
+    FwkPlugin \
     libion \
     android.hardware.graphics.mapper@2.0-impl \
     android.hardware.graphics.allocator@2.0-impl \

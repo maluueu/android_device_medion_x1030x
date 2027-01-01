@@ -6,3 +6,24 @@ on fs
     mkdir /dev/usb-ffs/adb 0770 shell shell
     mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000
     write /sys/class/android_usb/android0/f_ffs/aliases adb
+
+# Stock MTK charging integration. The BQ24296 hardware driver and fuel gauge
+# run in our kernel; these stock daemons provide fuel-gauge maintenance and
+# the power-off charging UI.
+on charger
+    write /sys/devices/platform/battery_meter/FG_daemon_log_level 7
+    start fuelgauged
+    start kpoc_charger
+
+service fuelgauged /vendor/bin/fuelgauged
+    class main
+    user system
+    group system
+
+service batterywarning /vendor/bin/batterywarning
+    class main
+    user shell
+    group shell
+
+service kpoc_charger /vendor/bin/kpoc_charger
+    class charger

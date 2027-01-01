@@ -8,4 +8,16 @@ DEVICE=x1030x
 setup_vendor x1030x medion "$ANDROID_ROOT" false
 write_headers
 write_makefiles "$MY_DIR/proprietary-files.txt" true
+cat <<'EOF' >> "$ANDROIDMK"
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := FwkPlugin
+LOCAL_MODULE_OWNER := medion
+LOCAL_MODULE_CLASS := ETC
+LOCAL_MODULE_SUFFIX := .apk
+LOCAL_SRC_FILES := proprietary/vendor/plugin/FwkPlugin/FwkPlugin.apk
+LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR)/plugin/FwkPlugin
+LOCAL_VENDOR_MODULE := true
+include $(BUILD_PREBUILT)
+EOF
 write_footers
