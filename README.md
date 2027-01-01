@@ -10,7 +10,7 @@ The three repo-managed inputs are:
 | Path | Repository | Role |
 | --- | --- | --- |
 | `device/medion/x1030x` | `android_device_medion_x1030x` | Product, HAL properties, adapters and shims |
-| `vendor/medion/x1030x` | `android_vendor_medion_x1030x` | Hash-pinned Lenovo graphics libraries |
+| `vendor/medion/x1030x` | `android_vendor_medion_x1030x` | Active Lenovo graphics plus archived, hash-pinned stock vendor baseline |
 | `kernel/medion/x1030x` | `android_kernel_medion_x1030x` | Our source-built board kernel and ioctl compatibility |
 
 Use lunch target `lineage_x1030x-userdebug`. BoardConfig selects
@@ -86,3 +86,28 @@ The source-built kernel also probes the stock Goodix controller and now reports
 native 1200x1920 touch coordinates. The owner confirmed a tap advances Setup
 Wizard to language selection. The remaining setup and display-stability checks
 are tracked in `docs/setup-bringup.md` in the X1030X-dev repository.
+
+## Stock vendor baseline and current hardware gaps
+
+The full Android 7.0 `/vendor` tree from `X1030X_20170427_V2.5` is listed in
+`proprietary-files-stock.txt` and archived under
+`vendor/medion/x1030x/proprietary/stock/vendor`. It contains 658 SHA-1-pinned
+files. The archive is not in the generated build makefile, so the working
+Lenovo Android 8.1 GPU stack remains selected. It includes the stock Wi-Fi
+firmware/WMT loader and MediaTek RIL/CCCI programs and libraries; those stock
+pieces still need to be selected and wired into Android services.
+
+On the running test image, `/data` was mounted `rw`, and a write probe
+succeeded. `user_setup_complete` and `device_provisioned` were still zero, so
+Setup Wizard had not actually recorded completion. LatinIME was absent, which
+explains the empty PIN screen. The product now includes LatinIME and enables
+the software navigation bar (`a29691a`); the incremental system image built,
+but it has not yet been boot-tested because mode selection now leaves the
+display black and the host sees no ADB/fastboot transport.
+
+Wi-Fi reported an unknown state with no `wlan0`, though the kernel config has
+MTK combo/WLAN enabled. The radio kernel exposes CCCI and `ccmni` nodes and
+`rild` runs, but `ro.baseband` is `unknown` and no network is registered. The
+backlight class is absent from sysfs; the power button clears the image while
+leaving the backlight on. These point to separate init/vendor/HAL gaps and are
+not fixed by the GPU stack.
