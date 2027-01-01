@@ -1,13 +1,57 @@
 # MEDION LIFETAB X10302 (x1030x)
 
-LineageOS 15.1 device tree for the MEDION MD 60347. The tree is source-oriented: the kernel is built from `kernel/medion/x1030x` with `x1030x_defconfig`, and the Android 7 proprietary HALs are extracted into `vendor/medion/x1030x` from the locally held factory system image.
+LineageOS 15.1 / Android 8.1 bring-up for the MEDION MD 60347. The source-built
+kernel and Lenovo K4 Note Oreo graphics stack now display the LineageOS boot
+animation with Mali-T720 hardware rendering. Full Android setup is not yet proven.
 
-Expected repo-sync paths:
+The three repo-managed inputs are:
 
-- `device/medion/x1030x` — this repository
-- `vendor/medion/x1030x` — `android_vendor_medion_x1030x`
-- `kernel/medion/x1030x` — `android_kernel_medion_x1030x`
+| Path | Repository | Role |
+| --- | --- | --- |
+| `device/medion/x1030x` | `android_device_medion_x1030x` | Product, HAL properties, adapters and shims |
+| `vendor/medion/x1030x` | `android_vendor_medion_x1030x` | Hash-pinned Lenovo graphics libraries |
+| `kernel/medion/x1030x` | `android_kernel_medion_x1030x` | Our source-built board kernel and ioctl compatibility |
 
-The lunch target is `lineage_x1030x-userdebug`. Boot/display experiments remain RAM-boot only. The stock DTB is represented by `kernel/medion/x1030x/arch/arm64/boot/dts/x1030x.dts`; the kernel target builds `Image.gz-dtb`.
+Use lunch target `lineage_x1030x-userdebug`. BoardConfig selects
+`kernel/medion/x1030x`, `x1030x_defconfig`, ARM64 and `Image.gz-dtb`;
+it does not select the legacy prebuilt kernel. The source kernel includes the
+stock-derived X10302 DTS and B101UAN07 panel support.
 
-Before building, run the vendor repository extraction script against the local Android 7 `system.ext4`. Do not copy or publish an entire system dump. See the project bring-up notes for tested and open gates.
+## Working graphics configuration
+
+`device.mk` selects `lenovo-k5fpr-o81` from the vendor product and sets all three
+`ro.hardware.{gralloc,hwcomposer,egl}` properties to `mt6753`. Both ARM and ARM64
+Mali, gralloc, HWC and their vendor dependencies come from Lenovo K4 Note
+`mohancm/android_vendor_lenovo_k5fpr` revision
+`e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`. All 40 files are SHA-256 pinned;
+none of the archived MEDION GPU userspace files is selected. Verify them with
+`python3 vendor/medion/x1030x/verify-blobs.py` from the Android checkout.
+
+Android builds AOSP `libion` alongside Lenovo `libion_mtk`; they are distinct
+libraries. The product also builds allocator/mapper 2.0 and composer 2.1 HIDL
+adapters. Existing source shims bridge legacy imports:
+
+- `libmtkshim_ui`: GraphicBuffer constructor and mapper lockYCbCr usage signature.
+- `libmtkshim_gui`: mapper lock and Fence::wait signatures; the optional removed
+  IDumpTunnel interface returns an empty interface.
+
+These are local compatibility code, not replacement GPU blobs. Their source and
+linker wiring were already present before the packed-input fix.
+
+## How visible Android frames were reached
+
+First, direct fb0 writes plus FBIOPAN_DISPLAY proved correct panel geometry and
+scanout. Android still stalled because its HWC submits ION-backed layers through
+`/dev/mtk_disp_mgr`. Our kernel needed the Lenovo 80-byte session-info response,
+38-subsystem CMDQ DTS query conversion, VSYNC result copyback, and finally the
+packed 1456-byte SET_INPUT_BUFFER translator. Kernel #6 accepted the packed input
+request, SurfaceFlinger passed 2000 frames, and the owner confirmed the blue
+LineageOS animation. The kernel's `X10302-PORTING.md` records exact ioctl layouts,
+decompilation addresses, validation and image hashes.
+
+The successful test used RAM-backed system/data, permissive SELinux and
+`fastboot boot`. The X1030X-dev repository retains the incremental ccache build
+and RAM packaging procedures. This is a visible-display checkpoint; persistent
+installation, full setup, secure/video/rotated layers, sustained tear-free output,
+and other hardware still need validation. Debug builds include the authorized
+public ADB key; no private key is shipped.
