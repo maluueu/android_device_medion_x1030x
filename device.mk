@@ -36,3 +36,15 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.gralloc=mt6753 \
     ro.hardware.hwcomposer=mt6753 \
     ro.hardware.egl=mt6753
+
+# Temporary silent audio HAL to unblock system_server during display bring-up.
+# Real codec routing and the board audio HAL remain a separate hardware gate.
+PRODUCT_PACKAGES += \
+    android.hardware.audio@2.0-service \
+    android.hardware.audio@2.0-impl \
+    android.hardware.audio.effect@2.0-impl \
+    audio.primary.default \
+    audio.r_submix.default \
+    audio.usb.default
+PRODUCT_COPY_FILES += \
+    hardware/libhardware_legacy/audio/audio_policy.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy.conf
