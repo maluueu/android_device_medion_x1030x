@@ -1,5 +1,7 @@
 # MEDION LIFETAB X10302 bring-up product configuration.
 
+DEVICE_PACKAGE_OVERLAYS += device/medion/x1030x/overlay
+
 PRODUCT_COPY_FILES += \
     device/medion/x1030x/manifest.xml:$(TARGET_COPY_OUT_VENDOR)/manifest.xml \
     device/medion/x1030x/rootdir/fstab.mt6735:root/fstab.mt6735 \
@@ -9,6 +11,7 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, vendor/medion/x1030x/x1030x-vendor.mk)
 
 PRODUCT_PACKAGES += \
+    LatinIME \
     libion \
     android.hardware.graphics.mapper@2.0-impl \
     android.hardware.graphics.allocator@2.0-impl \
