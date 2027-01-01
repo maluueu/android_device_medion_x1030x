@@ -5,7 +5,8 @@ PRODUCT_COPY_FILES += \
     device/medion/x1030x/rootdir/fstab.mt6735:root/fstab.mt6735 \
     device/medion/x1030x/rootdir/init.mt6735.rc:root/init.mt6735.rc
 
-# Keep proprietary stock HALs and their extraction manifest in their own repo.
+# Keep the verified Lenovo graphics profile and its hash manifest in the vendor repo.
+X1030X_GRAPHICS_STACK := lenovo-k5fpr-o81
 $(call inherit-product, vendor/medion/x1030x/x1030x-vendor.mk)
 
 PRODUCT_PACKAGES += \
@@ -31,14 +32,8 @@ PRODUCT_CHARACTERISTICS := tablet
 
 PRODUCT_PROPERTY_OVERRIDES += ro.sf.lcd_density=240
 
-ifeq ($(X1030X_GRAPHICS_STACK),lenovo-k5fpr-o81)
+# Match the pinned Lenovo gralloc, composer and Mali modules.
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.gralloc=mt6753 \
     ro.hardware.hwcomposer=mt6753 \
     ro.hardware.egl=mt6753
-else
-PRODUCT_PROPERTY_OVERRIDES += \
-    ro.hardware.gralloc=mt6753 \
-    ro.hardware.hwcomposer=mt6735 \
-    ro.hardware.egl=mt6753
-endif

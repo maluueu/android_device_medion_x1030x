@@ -20,7 +20,7 @@ TARGET_USERIMAGES_USE_EXT4 := true
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SEPOLICY_DIRS += device/medion/x1030x/sepolicy
 
-# Resolve Android 7 MediaTek graphics symbols against Android 8.1 libui/libgui.
+# Resolve legacy MediaTek graphics imports against Android 8.1 libui/libgui.
 TARGET_LD_SHIM_LIBS += \
     /system/lib/libui.so|libmtkshim_ui.so \
     /system/lib64/libui.so|libmtkshim_ui.so \
