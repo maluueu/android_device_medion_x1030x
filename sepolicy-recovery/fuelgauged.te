@@ -1,0 +1,9 @@
+type x1030x_fuelgauged, domain, coredomain;
+
+recovery_only(`
+  # Recovery ramdisk executables are rootfs, like recovery and adbd.
+  domain_trans(init, rootfs, x1030x_fuelgauged)
+  allow x1030x_fuelgauged rootfs:file rx_file_perms;
+  allow x1030x_fuelgauged self:netlink_socket create_socket_perms_no_ioctl;
+  allow x1030x_fuelgauged self:netlink_generic_socket create_socket_perms_no_ioctl;
+')

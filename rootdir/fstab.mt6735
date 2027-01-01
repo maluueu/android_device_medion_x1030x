@@ -1,0 +1,3 @@
+# Diagnostic bring-up only. Preserve the stock read-only verification flags.
+# Deliberately omit userdata, cache, and device-specific partitions.
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/system /system ext4 ro wait,verify

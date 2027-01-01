@@ -1,0 +1,16 @@
+# Only included in the experimental fuel-gauge recovery build.
+service recovery_fuelgauged /system/bin/fuelgauged
+    class core
+    user system
+    group system
+    seclabel u:r:x1030x_fuelgauged:s0
+    disabled
+    oneshot
+
+# Oreo minui scans /dev/input once. On this board the Goodix probe can
+# finish after recovery starts; allow two seconds before the scan.
+on early-boot
+    wait /dev/input/event4 2
+
+on boot
+    start recovery_fuelgauged

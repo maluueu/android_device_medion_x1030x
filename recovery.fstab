@@ -1,0 +1,3 @@
+# Diagnostic recovery for a temporary boot test. No userdata/cache, flash
+# partitions, or calibration entries; do not use for OTA, wipe, or restore.
+/dev/block/platform/mtk-msdc.0/11230000.msdc0/by-name/system /system ext4 ro wait,verify
