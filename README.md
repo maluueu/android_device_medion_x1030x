@@ -56,3 +56,15 @@ and RAM packaging procedures. This is a visible-display checkpoint; persistent
 installation, full setup, secure/video/rotated layers, sustained tear-free output,
 and other hardware still need validation. Debug builds include the authorized
 public ADB key; no private key is shipped.
+
+## Temporary services for setup bring-up
+
+The product includes the AOSP audio 2.0 service and default silent audio HAL.
+This unblocks AudioPolicyService and system_server; speaker/microphone routing
+is not implemented. The AOSP Keymaster 3.0 service provides software keys for
+this RAM-only test; hardware-backed key storage remains unvalidated.
+
+The dev repository's RAM packager mounts a sparse ext4 file on loop1 as `/data`
+and uses a loop-only fstab. It keeps the recovery multicall shell under another
+name so fs_mgr uses the normal fstab, not `/etc/recovery.fstab`. Persistent
+userdata and calibration partitions are never mounted by this bootstrap.

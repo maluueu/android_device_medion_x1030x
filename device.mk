@@ -48,3 +48,8 @@ PRODUCT_PACKAGES += \
     audio.usb.default
 PRODUCT_COPY_FILES += \
     hardware/libhardware_legacy/audio/audio_policy.conf:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy.conf
+
+# AOSP software Keymaster for the RAM-only bring-up; hardware-backed keys unvalidated.
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.keymaster@3.0-service
