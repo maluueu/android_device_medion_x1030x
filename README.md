@@ -73,12 +73,16 @@ userdata and calibration partitions are never mounted by this bootstrap.
 The 2027-01-01 setup checkpoint has audioserver, Keystore, Keymaster and vold
 running, with WelcomeActivity focused and a 1200x1920 setup buffer composed by
 Lenovo HWC. The dev repo documents exact images and a screenshot in
-`docs/setup-bringup.md`. Touch and remaining hardware still require testing.
+`docs/setup-bringup.md`. Touch now advances Setup Wizard; display stability,
+setup completion and remaining hardware still require testing.
 
-Physical panel validation requires a temporary client-composition setting:
-`adb shell service call SurfaceFlinger 1008 i32 1`. Mali hardware rendering
-remains active; Lenovo HWC presents the resulting GPU client target. Direct HWC
-overlay layers produce black output and need further kernel/HAL ABI investigation.
-The owner confirmed the setup page becomes visible with client composition.
-The dev repo's `build-env/lineage-15.1/show-setup-screen.sh` applies this live
-workaround and keeps the RAM test awake; it does not change product defaults.
+Direct HWC overlays are now visible with the corrected packed alpha offsets
+in our kernel (`eec19e0a`). The owner confirmed Setup Wizard stays visible;
+forcing client composition is no longer necessary. The previous failure was a
+kernel ABI translation error, not an incompatible Mali library. The dev repo's
+`show-setup-screen.sh` now defaults to normal direct overlays.
+
+The source-built kernel also probes the stock Goodix controller and now reports
+native 1200x1920 touch coordinates. The owner confirmed a tap advances Setup
+Wizard to language selection. The remaining setup and display-stability checks
+are tracked in `docs/setup-bringup.md` in the X1030X-dev repository.
