@@ -5,8 +5,7 @@ PRODUCT_COPY_FILES += \
     device/medion/x1030x/rootdir/fstab.mt6735:root/fstab.mt6735 \
     device/medion/x1030x/rootdir/init.mt6735.rc:root/init.mt6735.rc
 
-# Keep the verified Lenovo graphics profile and its hash manifest in the vendor repo.
-X1030X_GRAPHICS_STACK := lenovo-k5fpr-o81
+# Selected proprietary libraries are generated from proprietary-files.txt.
 $(call inherit-product, vendor/medion/x1030x/x1030x-vendor.mk)
 
 PRODUCT_PACKAGES += \

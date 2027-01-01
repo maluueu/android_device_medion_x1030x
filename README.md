@@ -19,11 +19,12 @@ stock-derived X10302 DTS and B101UAN07 panel support.
 
 ## Working graphics configuration
 
-`device.mk` selects `lenovo-k5fpr-o81` from the vendor product and sets all three
+`device.mk` inherits the generated vendor product and sets all three
 `ro.hardware.{gralloc,hwcomposer,egl}` properties to `mt6753`. Both ARM and ARM64
 Mali, gralloc, HWC and their vendor dependencies come from Lenovo K4 Note
 `mohancm/android_vendor_lenovo_k5fpr` revision
-`e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`. All 40 files are SHA-256 pinned;
+`e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e`. All 40 files have standard SHA-1 pins in device-side `proprietary-files.txt`
+and SHA-256 provenance in the vendor repo;
 none of the archived MEDION GPU userspace files is selected. Verify them with
 `python3 vendor/medion/x1030x/verify-blobs.py` from the Android checkout.
 

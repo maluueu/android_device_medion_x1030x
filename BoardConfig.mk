@@ -61,3 +61,5 @@ endif
 
 # Early bring-up only. Production recovery, full vendor HAL coverage, enforcing SELinux,
 # and userdata remain unvalidated. Do not flash images from this scaffold.
+
+-include vendor/medion/x1030x/BoardConfigVendor.mk

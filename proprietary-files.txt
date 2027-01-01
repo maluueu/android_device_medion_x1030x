@@ -1,0 +1,45 @@
+# Graphics and dependency closure from Lenovo K4 Note (k5fpr), Android 8.1.
+# Source: https://github.com/mohancm/android_vendor_lenovo_k5fpr
+# Revision: e499d187cb2a5c15f99c16551b5f8f2bc6ad9c1e
+# SHA-1 pins use LineageOS 15.1 extract_utils syntax. SHA-256: vendor blob-provenance.json.
+
+vendor/lib/egl/libGLES_mali.so|ca84c0b0d324344a45bb81e781cb50c1097d090c
+vendor/lib/hw/gralloc.mt6753.so|d99d2bb7dc90f4a7d126cb9470c3e2c3cf7efa7f
+vendor/lib/hw/hwcomposer.mt6753.so|8c79a740974789bdfe2fa89d4191af85e728fe59
+vendor/lib/libbwc.so|f05d4a30be5da2467b0367c87958316a6e6310b5
+vendor/lib/libdpframework.so|369ebac3f56f890c84365ef7625b86fc2f57be59
+vendor/lib/libged.so|2168ebffdb61314c303f3c32f8d1b97fff6ef400
+vendor/lib/libgpu_aux.so|4de325f9632c0eacf216861213284564db0a0c94
+vendor/lib/libgralloc_extra.so|46bbccd534d41e8608218a85b162280d8b0c5e10
+vendor/lib/libgui_ext.so|23161600c3efc89787d57b00d23a38cd5ada6026
+vendor/lib/libion_mtk.so|d9d5b33e7d8b75c543072eae76c171c57e66631c
+vendor/lib/libm4u.so|7b6589d8f2bbd111a0278b77727f20696a8cc221
+vendor/lib/libmp4enc_sa.ca7.so|f6c46576d8eb4c5bed3b54a2f5f61a6e841332ab
+vendor/lib/libmtk_drvb.so|e6374bd7691a2589493837ed75ecbaf9e417b29f
+vendor/lib/libperfservicenative.so|edac5810050e8930e3cbd64b287b96b979ecb034
+vendor/lib/libpq_prot.so|ce62480f1fb1b83586001e59088f9473f00c008e
+vendor/lib/libpqservice.so|bc2fb093e7d9246d651bbc2d8c7b7b3a423df751
+vendor/lib/libui_ext.so|aeca599e1ca9d4e1a9ef825558714b44709b72dc
+vendor/lib/libvc1dec_sa.ca7.so|31033c3c07593d0fb2d4485202b1d9e21b75adbc
+vendor/lib/libvcodec_oal.so|2b6ba1cda3ccdb28bf4a16f463c1fe12895196b6
+vendor/lib/libvcodec_utility.so|d110b4206e25c3a4e998036542515c37b9980b2e
+vendor/lib/libvcodecdrv.so|39ae2b2b57626160cccdf2a08198e8b08c03a79b
+vendor/lib/libvp8dec_sa.ca7.so|223fc38c7a07e6ad1fdbe83efc058b3967d9f9b9
+vendor/lib64/egl/libGLES_mali.so|0c2cceab6326bca53c424bbaa014280ad3153af0
+vendor/lib64/hw/gralloc.mt6753.so|7da1d90799cd6c9debfa5ab18c15849afc68ea58
+vendor/lib64/hw/hwcomposer.mt6753.so|339660687c6c58cfd7cfcfaa492125e160a81ebb
+vendor/lib64/libbwc.so|880aceddbedda73deaae5177a4d89c5e4e826a8d
+vendor/lib64/libdpframework.so|6b37a15ca6de61b8142e944a54cfc5b071875233
+vendor/lib64/libged.so|a7ebc950ae691494d5d6f018e4ee73fb00e22d56
+vendor/lib64/libgpu_aux.so|70790594b852889d2f540d3f52b9c96c97299cf0
+vendor/lib64/libgralloc_extra.so|bd6ce86e340a4053a1b8b0da263068b19407fe07
+vendor/lib64/libgui_ext.so|89e428e781613dd3b75936d65e1fb4533ee0a97e
+vendor/lib64/libion_mtk.so|03b82c2971707416b9e5cf577563388b77113ae1
+vendor/lib64/libm4u.so|f6fa4f52e7bd160fde4fd7d5650063f1a337954f
+vendor/lib64/libmtk_drvb.so|ec509f8b18f7614c5439af67e288688d5045cd83
+vendor/lib64/libperfservicenative.so|b7c3849d30c624aa15bc1fbf7c261a8996ab3065
+vendor/lib64/libpq_prot.so|a14c7d0643eb82a9693b8187c6e74029eba9cced
+vendor/lib64/libpqservice.so|286fb831074fe8c364e27ccb437f64a0ac729ce2
+vendor/lib64/libui_ext.so|d9dc284e35f621de587abfc9ecef72e026c90eca
+vendor/lib64/libvcodec_utility.so|06178f08824b9bf2d5d93cb1c324c0828b83a2b0
+vendor/lib64/libvcodecdrv.so|15d649af15932291ba0f07d0d0ebbad759d70769
