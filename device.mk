@@ -19,6 +19,8 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service \
+    android.hardware.light@2.0-impl \
+    android.hardware.light@2.0-service \
     libmtkshim_ui \
     libmtkshim_gui
 
@@ -39,6 +41,7 @@ PRODUCT_PROPERTY_OVERRIDES += ro.sf.lcd_density=240
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.gralloc=mt6753 \
     ro.hardware.hwcomposer=mt6753 \
+    ro.hardware.lights=mt6753 \
     ro.hardware.egl=mt6753
 
 # Temporary silent audio HAL to unblock system_server during display bring-up.
